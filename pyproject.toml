@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cartcom-mcp"
+version = "0.1.0"
+description = "MCP server for Cart.com Commerce Engine, the headless commerce platform expanding agentic AI capabilities after their March 2026 Series D. 5 tools for AI shopping agents, inventory bots, and merchant-ops automation."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Ryan Hammer (NoBanks)", email = "nobanksnearby@gmail.com" }]
+requires-python = ">=3.11"
+keywords = ["mcp", "model-context-protocol", "cartcom", "cart.com", "commerce", "headless-commerce", "ecommerce", "ai-agents", "ai-shopping"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = ["mcp>=1.0.0", "httpx>=0.27.0", "pydantic>=2.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0", "pytest-asyncio>=0.21.0", "respx>=0.20.0"]
+
+[project.scripts]
+cartcom-mcp = "cartcom_mcp.server:main_sync"
+
+[project.urls]
+Homepage = "https://cart.com"
+Repository = "https://github.com/NoBanks/cartcom-mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cartcom_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "cartcom": {
+      "command": "cartcom-mcp",
+      "env": {
+        "CARTCOM_ACCESS_TOKEN": "your-cartcom-api-access-token",
+        "CARTCOM_STORE_BASE_URL": "https://your-store.com",
+        "CARTCOM_ALLOW_WRITE_ACTIONS": "false"
+      }
+    }
+  }
+}
